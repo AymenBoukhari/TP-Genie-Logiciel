@@ -290,4 +290,28 @@ public class UnitTests {
 
         assertEquals(attendu, Affichage.afficherJoueur(p));
     }
+
+    @Test
+    @DisplayName("Spending all the money leaves 0")
+    void testRemoveAllMoney() {
+        player p = nouveau("DWARF");
+        p.removeMoney(200);
+        assertEquals(0, p.money);
+    }
+
+    @Test
+    @DisplayName("getXp returns the accumulated XP")
+    void testGetXp() {
+        player p = nouveau("DWARF");
+        UpdatePlayer.addXp(p, 12);
+        assertEquals(12, p.getXp());
+    }
+
+    @Test
+    @DisplayName("Exactly half health does not regenerate")
+    void testMajFinDeTourExactlyHalf() {
+        player p = avecVie(nouveau("DWARF"), 50);
+        UpdatePlayer.majFinDeTour(p);
+        assertEquals(50, p.currenthealthpoints);
+    }
 }
