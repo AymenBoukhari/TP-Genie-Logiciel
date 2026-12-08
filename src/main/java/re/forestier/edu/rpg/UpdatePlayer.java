@@ -5,6 +5,9 @@ import java.util.Random;
 
 public class UpdatePlayer {
 
+    private static final String HOLY_ELIXIR = "Holy Elixir";
+    private static final String MAGIC_BOW = "Magic Bow";
+
     private final static String[] LEVEL_UP_REWARDS = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
     };
 
@@ -133,47 +136,53 @@ public class UpdatePlayer {
     }
 
 
-    // majFinDeTour met à jour les points de vie
-    public static void majFinDeTour(player player) {
-        if(player.currenthealthpoints == 0) {
+    public static void majFinDeTour(player joueur) {
+        if (joueur.currenthealthpoints == 0) {
             System.out.println("Le joueur est KO !");
             return;
         }
 
-        if(player.currenthealthpoints < player.healthpoints/2) {
-            if(!player.getAvatarClass().equals("ADVENTURER")) {
-                if(player.getAvatarClass().equals("DWARF")) {
-                    if(player.inventory.contains("Holy Elixir")) {
-                        player.currenthealthpoints+=1;
-                    }
-                    player.currenthealthpoints+=1;
-                } else if(player.getAvatarClass().equals("ADVENTURER")) {
-                    player.currenthealthpoints+=2;
-                }
-
-
-                if(player.getAvatarClass().equals("ARCHER")) {
-                    player.currenthealthpoints+=1;
-                    if(player.inventory.contains("Magic Bow")) {
-                        player.currenthealthpoints+=player.currenthealthpoints/8-1;
-                    }
-                }
-            } else {
-                player.currenthealthpoints+=2;
-                if(player.retrieveLevel() < 3) {
-                    player.currenthealthpoints-=1;
-                }
-            }
-        } else if(player.currenthealthpoints >= player.healthpoints/2){
-            if(player.currenthealthpoints >= player.healthpoints) {
-                player.currenthealthpoints = player.healthpoints;
-                return;
-            }
+        if (joueur.currenthealthpoints < joueur.healthpoints / 2) {
+            regenerateLowHealth(joueur);
         }
 
-
-        if(player.currenthealthpoints >= player.healthpoints) {
-            player.currenthealthpoints = player.healthpoints;
+        if (joueur.currenthealthpoints >= joueur.healthpoints) {
+            joueur.currenthealthpoints = joueur.healthpoints;
         }
     }
+
+    private static void regenerateLowHealth(player joueur) {
+        switch (joueur.getAvatarClass()) {
+            case "DWARF":
+                regenerateDwarf(joueur);
+                break;
+            case "ARCHER":
+                regenerateArcher(joueur);
+                break;
+            case "ADVENTURER":
+                regenerateAdventurer(joueur);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private static void regenerateDwarf(player joueur) {
+        joueur.currenthealthpoints += joueur.inventory.contains(HOLY_ELIXIR) ? 2 : 1;
+    }
+
+    private static void regenerateArcher(player joueur) {
+        joueur.currenthealthpoints++;
+        if (joueur.inventory.contains(MAGIC_BOW)) {
+            joueur.currenthealthpoints += joueur.currenthealthpoints / 8 - 1;
+        }
+    }
+
+    private static void regenerateAdventurer(player joueur) {
+        joueur.currenthealthpoints += 2;
+        if (joueur.retrieveLevel() < 3) {
+            joueur.currenthealthpoints--;
+        }
+    }
+
 }
