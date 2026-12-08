@@ -11,6 +11,12 @@ public class UpdatePlayer {
     private final static String[] LEVEL_UP_REWARDS = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
     };
 
+    private static HashMap<String, Integer> singleAbility(String name, int value) {
+        HashMap<String, Integer> abilities = new HashMap<>();
+        abilities.put(name, value);
+        return abilities;
+    }
+
     public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
         HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesByClass =
                 new HashMap<>();
@@ -21,33 +27,31 @@ public class UpdatePlayer {
     }
 
     private static HashMap<Integer, HashMap<String, Integer>> adventurerAbilities() {
-        HashMap<Integer, HashMap<String, Integer>> byLevel = new HashMap<>();
-        HashMap<String, Integer> startingAbilities = new HashMap<>();
-        startingAbilities.put("INT", 1);
-        startingAbilities.put("DEF", 1);
-        startingAbilities.put("ATK", 3);
-        startingAbilities.put("CHA", 2);
-        byLevel.put(1, startingAbilities);
+        HashMap<Integer, HashMap<String, Integer>> levels = new HashMap<>();
 
-        // Compatibilité : dans le code initial, ces valeurs s'appliquent dès le niveau 1.
-        startingAbilities.put("INT", 2);
-        startingAbilities.put("CHA", 3);
-        byLevel.put(2, new HashMap<>());
+        HashMap<String, Integer> levelOne = new HashMap<>();
+        levelOne.put("INT", 1);
+        levelOne.put("DEF", 1);
+        levelOne.put("ATK", 3);
+        levelOne.put("CHA", 2);
+        levels.put(1, levelOne);
+
+        HashMap<String, Integer> levelTwo = new HashMap<>();
+        levelTwo.put("INT", 2);
+        levelTwo.put("CHA", 3);
+        levels.put(2, levelTwo);
 
         HashMap<String, Integer> levelThree = new HashMap<>();
         levelThree.put("ATK", 5);
         levelThree.put("ALC", 1);
-        byLevel.put(3, levelThree);
-
-        HashMap<String, Integer> levelFour = new HashMap<>();
-        levelFour.put("DEF", 3);
-        byLevel.put(4, levelFour);
+        levels.put(3, levelThree);
+        levels.put(4, singleAbility("DEF", 3));
 
         HashMap<String, Integer> levelFive = new HashMap<>();
         levelFive.put("VIS", 1);
         levelFive.put("DEF", 4);
-        byLevel.put(5, levelFive);
-        return byLevel;
+        levels.put(5, levelFive);
+        return levels;
     }
 
     private static HashMap<Integer, HashMap<String, Integer>> archerAbilities() {

@@ -179,6 +179,9 @@ public class UnitTests {
     void testAdventurerAbilitiesPerLevel() {
         player p = nouveau("ADVENTURER");
 
+        assertEquals(1, p.abilities.get("INT"));
+        assertEquals(2, p.abilities.get("CHA"));
+
         UpdatePlayer.addXp(p, 10);
         assertEquals(2, p.retrieveLevel());
         assertEquals(2, p.abilities.get("INT"));
