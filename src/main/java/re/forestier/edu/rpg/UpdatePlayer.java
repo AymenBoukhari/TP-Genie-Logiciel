@@ -5,7 +5,7 @@ import java.util.Random;
 
 public class UpdatePlayer {
 
-    private final static String[] objectList = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
+    private final static String[] LEVEL_UP_REWARDS = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
     };
 
     public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
@@ -98,27 +98,35 @@ public class UpdatePlayer {
         return abilitiesPerTypeAndLevel;
     }
 
-    public static boolean addXp(player player, int xp) {
-        int currentLevel = player.retrieveLevel();
-        player.xp += xp;
-        int newLevel = player.retrieveLevel();
+    public static boolean addXp(player joueur, int xp) {
+        int previousLevel = joueur.retrieveLevel();
+        joueur.xp += xp;
+        int newLevel = joueur.retrieveLevel();
 
-        if (newLevel != currentLevel) {
-            // Player leveled-up!
-            // Give a random object
-            ;
-            Random random = new Random();
-            player.inventory.add(objectList[random.nextInt(objectList.length - 0) + 0]);
-
-            // Add/upgrade abilities to player
-            HashMap<String, Integer> abilities = abilitiesPerTypeAndLevel().get(player.getAvatarClass()).get(newLevel);
-            abilities.forEach((ability, level) -> {
-                player.abilities.put(ability, abilities.get(ability));
-            });
-            return true;
+        if (newLevel == previousLevel) {
+            return false;
         }
-        return false;
+
+        giveLevelChangeReward(joueur);
+        applyAbilityChanges(joueur, newLevel);
+        return true;
     }
+
+    private static void giveLevelChangeReward(player joueur) {
+        Random random = new Random();
+        int rewardIndex = random.nextInt(LEVEL_UP_REWARDS.length);
+        joueur.inventory.add(LEVEL_UP_REWARDS[rewardIndex]);
+    }
+
+    private static void applyAbilityChanges(player joueur, int newLevel) {
+        HashMap<String, HashMap<Integer, HashMap<String, Integer>>> byClass =
+                abilitiesPerTypeAndLevel();
+        HashMap<Integer, HashMap<String, Integer>> byLevel =
+                byClass.get(joueur.getAvatarClass());
+        HashMap<String, Integer> changes = byLevel.get(newLevel);
+        changes.forEach((ability, value) -> joueur.abilities.put(ability, value));
+    }
+
 
     // majFinDeTour met à jour les points de vie
     public static void majFinDeTour(player player) {

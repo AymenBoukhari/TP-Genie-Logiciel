@@ -2,18 +2,21 @@ package re.forestier.edu.rpg;
 
 public class Affichage {
 
-    public static String afficherJoueur(player player) {
-        final String[] finalString = {"Joueur " + player.Avatar_name + " joué par " + player.playerName};
-        finalString[0] += "\nNiveau : " + player.retrieveLevel() + " (XP totale : " + player.xp + ")";
-        finalString[0] += "\n\nCapacités :";
-        player.abilities.forEach((name, level) -> {
-            finalString[0] += "\n   " + name + " : " + level;
-        });
-        finalString[0] += "\n\nInventaire :";
-        player.inventory.forEach(item -> {
-            finalString[0] += "\n   " + item;
-        });
+    public static String afficherJoueur(player joueur) {
+        StringBuilder texte = new StringBuilder();
+        texte.append("Joueur ").append(joueur.Avatar_name)
+                .append(" joué par ").append(joueur.playerName)
+                .append("\nNiveau : ").append(joueur.retrieveLevel())
+                .append(" (XP totale : ").append(joueur.xp).append(')');
 
-        return finalString[0];
+        texte.append("\n\nCapacités :");
+        joueur.abilities.forEach((nom, niveau) ->
+                texte.append("\n   ").append(nom).append(" : ").append(niveau));
+
+        texte.append("\n\nInventaire :");
+        joueur.inventory.forEach(objet -> texte.append("\n   ").append(objet));
+
+        return texte.toString();
     }
+
 }
