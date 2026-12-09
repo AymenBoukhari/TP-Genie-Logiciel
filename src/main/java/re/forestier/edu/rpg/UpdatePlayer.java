@@ -9,8 +9,16 @@ public class UpdatePlayer {
     private static final String HOLY_ELIXIR = "Holy Elixir";
     private static final String MAGIC_BOW = "Magic Bow";
 
-    private final static String[] LEVEL_UP_REWARDS = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
+    private static final Item[] LEVEL_CHANGE_REWARDS = {
+            new Item("Lookout Ring", "Prevents surprise attacks", 1, 25),
+            new Item("Scroll of Stupidity", "INT-2 when applied to an enemy", 1, 10),
+            new Item("Draupnir", "Increases XP gained by 100%", 1, 50),
+            new Item("Magic Charm", "Magic +10 for 5 rounds", 1, 20),
+            new Item("Rune Staff of Curse", "May burn your ennemies... Or yourself. Who knows?", 4, 35),
+            new Item("Combat Edge", "Well, that's an edge", 3, 25),
+            new Item(HOLY_ELIXIR, "Recover your HP", 1, 15)
     };
+
 
     private static HashMap<String, Integer> singleAbility(String name, int value) {
         HashMap<String, Integer> abilities = new HashMap<>();
@@ -158,8 +166,8 @@ public class UpdatePlayer {
 
     private static void giveLevelChangeReward(player joueur) {
         Random random = new Random();
-        int rewardIndex = random.nextInt(LEVEL_UP_REWARDS.length);
-        joueur.inventory.add(LEVEL_UP_REWARDS[rewardIndex]);
+        int rewardIndex = random.nextInt(LEVEL_CHANGE_REWARDS.length);
+        joueur.addItem(LEVEL_CHANGE_REWARDS[rewardIndex]);
     }
 
     private static void applyAbilityChanges(player joueur, int newLevel) {
@@ -204,12 +212,12 @@ public class UpdatePlayer {
     }
 
     private static void regenerateDwarf(player joueur) {
-        joueur.currenthealthpoints += joueur.inventory.contains(HOLY_ELIXIR) ? 2 : 1;
+        joueur.currenthealthpoints += joueur.hasItem(HOLY_ELIXIR) ? 2 : 1;
     }
 
     private static void regenerateArcher(player joueur) {
         joueur.currenthealthpoints++;
-        if (joueur.inventory.contains(MAGIC_BOW)) {
+        if (joueur.hasItem(MAGIC_BOW)) {
             joueur.currenthealthpoints += joueur.currenthealthpoints / 8 - 1;
         }
     }

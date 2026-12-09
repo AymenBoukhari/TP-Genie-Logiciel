@@ -17,10 +17,10 @@ public class GlobalTest {
 
     @Test
     void testAffichageBase() {
-        player player = new player("Florian", "Gnognak le Barbare", "ADVENTURER", 200, new ArrayList<>());
-        UpdatePlayer.addXp(player, 20);
-        player.inventory = new ArrayList<>();
+        player p = new player("Florian", "Gnognak le Barbare", "ADVENTURER", 200, new ArrayList<>());
+        UpdatePlayer.addXp(p, 20);
+        p.getInventory().forEach(p::sell);
 
-        verify(Affichage.afficherJoueur(player));
+        verify(Affichage.afficherJoueur(p));
     }
 }
