@@ -1,6 +1,7 @@
 package re.forestier.edu.rpg;
 
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.Random;
 
 public class UpdatePlayer {
@@ -16,6 +17,12 @@ public class UpdatePlayer {
         abilities.put(name, value);
         return abilities;
     }
+    static HashMap<String, Integer> abilitiesAtLevel(String avatarClass, int level) {
+        Objects.requireNonNull(avatarClass);
+        HashMap<Integer, HashMap<String, Integer>> levels =
+                abilitiesPerTypeAndLevel().get(avatarClass);
+        return levels == null ? null : levels.get(level);
+    }
 
     public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
         HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesByClass =
@@ -23,6 +30,7 @@ public class UpdatePlayer {
         abilitiesByClass.put("ADVENTURER", adventurerAbilities());
         abilitiesByClass.put("ARCHER", archerAbilities());
         abilitiesByClass.put("DWARF", dwarfAbilities());
+        abilitiesByClass.put("GOBLIN", goblinAbilities());
         return abilitiesByClass;
     }
 
@@ -108,6 +116,30 @@ public class UpdatePlayer {
         byLevel.put(5, levelFive);
         return byLevel;
     }
+    private static HashMap<Integer, HashMap<String, Integer>> goblinAbilities() {
+        HashMap<Integer, HashMap<String, Integer>> levels = new HashMap<>();
+
+        HashMap<String, Integer> levelOne = new HashMap<>();
+        levelOne.put("INT", 2);
+        levelOne.put("ATK", 2);
+        levelOne.put("ALC", 1);
+        levels.put(1, levelOne);
+
+        HashMap<String, Integer> levelTwo = new HashMap<>();
+        levelTwo.put("ATK", 3);
+        levelTwo.put("ALC", 4);
+        levels.put(2, levelTwo);
+
+        levels.put(3, singleAbility("VIS", 1));
+        levels.put(4, singleAbility("DEF", 1));
+
+        HashMap<String, Integer> levelFive = new HashMap<>();
+        levelFive.put("DEF", 2);
+        levelFive.put("ATK", 4);
+        levels.put(5, levelFive);
+        return levels;
+    }
+
 
 
     public static boolean addXp(player joueur, int xp) {

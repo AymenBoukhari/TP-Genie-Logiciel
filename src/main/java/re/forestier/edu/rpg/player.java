@@ -20,18 +20,21 @@ public class player {
 
     public HashMap<String, Integer> abilities;
     public ArrayList<String> inventory;
-    public player(String playerName, String avatar_name, String avatarClass, int money, ArrayList<String> inventory) {
-        if (!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF") ) {
+    public player(String playerName, String avatar_name, String avatarClass,
+                  int money, ArrayList<String> inventory) {
+        HashMap<String, Integer> initialAbilities = UpdatePlayer.abilitiesAtLevel(avatarClass, 1);
+        if (initialAbilities == null) {
             return;
         }
 
         this.playerName = playerName;
-        Avatar_name = avatar_name;
-        AvatarClass = avatarClass;
+        this.Avatar_name = avatar_name;
+        this.AvatarClass = avatarClass;
         this.money = money;
         this.inventory = inventory;
-        this.abilities = UpdatePlayer.abilitiesPerTypeAndLevel().get(AvatarClass).get(1);
+        this.abilities = initialAbilities;
     }
+
 
     public String getAvatarClass () {
         return AvatarClass;

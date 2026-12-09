@@ -200,6 +200,31 @@ public class UnitTests {
     }
 
     @Test
+    void testGoblinAbilitiesPerLevel() {
+        player p = nouveau("GOBLIN");
+        assertEquals("GOBLIN", p.getAvatarClass());
+        assertEquals(2, p.abilities.get("INT"));
+        assertEquals(2, p.abilities.get("ATK"));
+        assertEquals(1, p.abilities.get("ALC"));
+
+        UpdatePlayer.addXp(p, 10);
+        assertEquals(3, p.abilities.get("ATK"));
+        assertEquals(4, p.abilities.get("ALC"));
+
+        UpdatePlayer.addXp(p, 17);
+        assertEquals(1, p.abilities.get("VIS"));
+
+        UpdatePlayer.addXp(p, 30);
+        assertEquals(1, p.abilities.get("DEF"));
+
+        UpdatePlayer.addXp(p, 54);
+        assertEquals(2, p.abilities.get("DEF"));
+        assertEquals(4, p.abilities.get("ATK"));
+        assertEquals(4, p.abilities.get("ALC"));
+    }
+
+
+    @Test
     @DisplayName("KO player test")
     void testMajFinDeTourKo() {
         player p = avecVie(nouveau("DWARF"), 0);
