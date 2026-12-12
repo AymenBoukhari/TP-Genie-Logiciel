@@ -1,4 +1,4 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.model;
 
 import java.util.Objects;
 

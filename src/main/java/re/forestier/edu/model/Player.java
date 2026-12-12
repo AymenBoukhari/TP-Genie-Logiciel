@@ -1,48 +1,44 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.model;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 public class Player {
     private static final int[] XP_THRESHOLDS = {10, 27, 57, 111};
     private static final int DEFAULT_MAX_CARRY_WEIGHT = 20;
 
-    public String PlayerName;
+    public String playerName;
     public String avatarName;
-    private String avatarClass;
+    private final AvatarClass avatarClass;
 
-    public Integer money;
+    public int money;
     public int healthPoints;
     public int currentHealthPoints;
-    protected int xp;
+    private int xp;
 
-    public HashMap<String, Integer> abilities;
+    public Map<String, Integer> abilities = new HashMap<>();
     private final List<Item> inventory = new ArrayList<>();
     private final int maxCarryWeight;
 
-    public Player(String PlayerName, String avatarName, String avatarClass,
+    public Player(String playerName, String avatarName, AvatarClass avatarClass,
                   int money, List<Item> initialInventory) {
-        this(PlayerName, avatarName, avatarClass, money, initialInventory, DEFAULT_MAX_CARRY_WEIGHT);
+        this(playerName, avatarName, avatarClass, money, initialInventory, DEFAULT_MAX_CARRY_WEIGHT);
     }
 
-    public Player(String PlayerName, String avatarName, String avatarClass,
+    public Player(String playerName, String avatarName, AvatarClass avatarClass,
                   int money, List<Item> initialInventory, int maxCarryWeight) {
         if (maxCarryWeight < 0) {
             throw new IllegalArgumentException("Le poids maximal doit être positif ou nul.");
         }
         this.maxCarryWeight = maxCarryWeight;
-
-        HashMap<String, Integer> initialAbilities = UpdatePlayer.abilitiesAtLevel(avatarClass, 1);
-        if (initialAbilities == null) {
-            return;
-        }
-
-        this.PlayerName = PlayerName;
+        this.playerName = playerName;
         this.avatarName = avatarName;
-        this.avatarClass = avatarClass;
+        this.avatarClass = Objects.requireNonNull(avatarClass);
         this.money = money;
-        this.abilities = initialAbilities;
+        applyAbilitiesOfLevel(1);
         addInitialItems(initialInventory);
     }
 
@@ -52,6 +48,14 @@ public class Player {
                 throw new IllegalArgumentException("L’inventaire initial dépasse le poids maximal.");
             }
         }
+    }
+
+    public void applyAbilitiesOfLevel(int level) {
+        avatarClass.abilitiesAtLevel(level).forEach(abilities::put);
+    }
+
+    public void gainXp(int amount) {
+        xp += amount;
     }
 
     public boolean addItem(Item item) {
@@ -85,11 +89,11 @@ public class Player {
         return List.copyOf(inventory);
     }
 
-    public String getAvatarClass() {
+    public AvatarClass getAvatarClass() {
         return avatarClass;
     }
 
-    public void removeMoney(int amount) throws IllegalArgumentException {
+    public void removeMoney(int amount) {
         if (money - amount < 0) {
             throw new IllegalArgumentException("Player can't have a negative money!");
         }
