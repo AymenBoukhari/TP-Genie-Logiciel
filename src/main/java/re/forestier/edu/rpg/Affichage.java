@@ -17,4 +17,21 @@ public class Affichage {
 
         return texte.toString();
     }
+
+    public static String afficherJoueurMarkdown(player joueur) {
+        StringBuilder markdown = new StringBuilder();
+        markdown.append("# ").append(joueur.Avatar_name)
+                .append("\n\nJoué par *").append(joueur.playerName).append('*')
+                .append("\n\n**Niveau :** ").append(joueur.retrieveLevel())
+                .append(" (XP totale : ").append(joueur.getXp()).append(')');
+
+        markdown.append("\n\n## Capacités");
+        joueur.abilities.forEach((nom, niveau) ->
+                markdown.append("\n* ").append(nom).append(" : ").append(niveau));
+
+        markdown.append("\n\n## Inventaire");
+        joueur.getInventory().forEach(objet -> markdown.append("\n* ").append(objet));
+
+        return markdown.toString();
+    }
 }
