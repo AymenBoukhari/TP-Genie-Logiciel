@@ -4,30 +4,29 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class player {
+public class Player {
     private static final int[] XP_THRESHOLDS = {10, 27, 57, 111};
     private static final int DEFAULT_MAX_CARRY_WEIGHT = 20;
 
-    public String playerName;
-    public String Avatar_name;
-    private String AvatarClass;
+    public String PlayerName;
+    public String avatarName;
+    private String avatarClass;
 
     public Integer money;
-    public int level;
-    public int healthpoints;
-    public int currenthealthpoints;
+    public int healthPoints;
+    public int currentHealthPoints;
     protected int xp;
 
     public HashMap<String, Integer> abilities;
     private final List<Item> inventory = new ArrayList<>();
     private final int maxCarryWeight;
 
-    public player(String playerName, String avatarName, String avatarClass,
+    public Player(String PlayerName, String avatarName, String avatarClass,
                   int money, List<Item> initialInventory) {
-        this(playerName, avatarName, avatarClass, money, initialInventory, DEFAULT_MAX_CARRY_WEIGHT);
+        this(PlayerName, avatarName, avatarClass, money, initialInventory, DEFAULT_MAX_CARRY_WEIGHT);
     }
 
-    public player(String playerName, String avatarName, String avatarClass,
+    public Player(String PlayerName, String avatarName, String avatarClass,
                   int money, List<Item> initialInventory, int maxCarryWeight) {
         if (maxCarryWeight < 0) {
             throw new IllegalArgumentException("Le poids maximal doit être positif ou nul.");
@@ -39,9 +38,9 @@ public class player {
             return;
         }
 
-        this.playerName = playerName;
-        this.Avatar_name = avatarName;
-        this.AvatarClass = avatarClass;
+        this.PlayerName = PlayerName;
+        this.avatarName = avatarName;
+        this.avatarClass = avatarClass;
         this.money = money;
         this.abilities = initialAbilities;
         addInitialItems(initialInventory);
@@ -87,7 +86,7 @@ public class player {
     }
 
     public String getAvatarClass() {
-        return AvatarClass;
+        return avatarClass;
     }
 
     public void removeMoney(int amount) throws IllegalArgumentException {

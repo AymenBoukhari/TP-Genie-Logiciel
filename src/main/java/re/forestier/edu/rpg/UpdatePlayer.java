@@ -150,7 +150,7 @@ public class UpdatePlayer {
 
 
 
-    public static boolean addXp(player joueur, int xp) {
+    public static boolean addXp(Player joueur, int xp) {
         int previousLevel = joueur.retrieveLevel();
         joueur.xp += xp;
         int newLevel = joueur.retrieveLevel();
@@ -164,13 +164,13 @@ public class UpdatePlayer {
         return true;
     }
 
-    private static void giveLevelChangeReward(player joueur) {
+    private static void giveLevelChangeReward(Player joueur) {
         Random random = new Random();
         int rewardIndex = random.nextInt(LEVEL_CHANGE_REWARDS.length);
         joueur.addItem(LEVEL_CHANGE_REWARDS[rewardIndex]);
     }
 
-    private static void applyAbilityChanges(player joueur, int newLevel) {
+    private static void applyAbilityChanges(Player joueur, int newLevel) {
         HashMap<String, HashMap<Integer, HashMap<String, Integer>>> byClass =
                 abilitiesPerTypeAndLevel();
         HashMap<Integer, HashMap<String, Integer>> byLevel =
@@ -180,22 +180,22 @@ public class UpdatePlayer {
     }
 
 
-    public static void majFinDeTour(player joueur) {
-        if (joueur.currenthealthpoints == 0) {
+    public static void majFinDeTour(Player joueur) {
+        if (joueur.currentHealthPoints == 0) {
             System.out.println("Le joueur est KO !");
             return;
         }
 
-        if (joueur.currenthealthpoints < joueur.healthpoints / 2) {
+        if (joueur.currentHealthPoints < joueur.healthPoints / 2) {
             regenerateLowHealth(joueur);
         }
 
-        if (joueur.currenthealthpoints >= joueur.healthpoints) {
-            joueur.currenthealthpoints = joueur.healthpoints;
+        if (joueur.currentHealthPoints >= joueur.healthPoints) {
+            joueur.currentHealthPoints = joueur.healthPoints;
         }
     }
 
-    private static void regenerateLowHealth(player joueur) {
+    private static void regenerateLowHealth(Player joueur) {
         switch (joueur.getAvatarClass()) {
             case "DWARF":
                 regenerateDwarf(joueur);
@@ -211,21 +211,21 @@ public class UpdatePlayer {
         }
     }
 
-    private static void regenerateDwarf(player joueur) {
-        joueur.currenthealthpoints += joueur.hasItem(HOLY_ELIXIR) ? 2 : 1;
+    private static void regenerateDwarf(Player joueur) {
+        joueur.currentHealthPoints += joueur.hasItem(HOLY_ELIXIR) ? 2 : 1;
     }
 
-    private static void regenerateArcher(player joueur) {
-        joueur.currenthealthpoints++;
+    private static void regenerateArcher(Player joueur) {
+        joueur.currentHealthPoints++;
         if (joueur.hasItem(MAGIC_BOW)) {
-            joueur.currenthealthpoints += joueur.currenthealthpoints / 8 - 1;
+            joueur.currentHealthPoints += joueur.currentHealthPoints / 8 - 1;
         }
     }
 
-    private static void regenerateAdventurer(player joueur) {
-        joueur.currenthealthpoints += 2;
+    private static void regenerateAdventurer(Player joueur) {
+        joueur.currentHealthPoints += 2;
         if (joueur.retrieveLevel() < 3) {
-            joueur.currenthealthpoints--;
+            joueur.currentHealthPoints--;
         }
     }
 

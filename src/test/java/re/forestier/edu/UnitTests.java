@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import re.forestier.edu.rpg.Affichage;
 import re.forestier.edu.rpg.Item;
 import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.rpg.player;
+import re.forestier.edu.rpg.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,22 +16,22 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class UnitTests {
 
-    private static player nouveau(String classe) {
-        return new player("Florian", "Ruzberg", classe, 200, new ArrayList<>());
+    private static Player nouveau(String classe) {
+        return new Player("Florian", "Ruzberg", classe, 200, new ArrayList<>());
     }
 
-    private static player avecVie(player p, int actuel) {
+    private static Player avecVie(Player p, int actuel) {
         p.healthpoints = 100;
         p.currenthealthpoints = actuel;
         return p;
     }
 
     @Test
-    @DisplayName("The player is initialized correctly")
+    @DisplayName("The Player is initialized correctly")
     void initialiseLesChamps() {
-        player p = nouveau("DWARF");
-        assertEquals("Florian", p.playerName);
-        assertEquals("Ruzberg", p.Avatar_name);
+        Player p = nouveau("DWARF");
+        assertEquals("Florian", p.PlayerName);
+        assertEquals("Ruzberg", p.avatarName);
         assertEquals("DWARF", p.getAvatarClass());
         assertEquals(200, p.money);
         assertEquals(0, p.getXp());
@@ -41,29 +41,29 @@ public class UnitTests {
     @Test
     @DisplayName("Sample test")
     void testPlayerName() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
-        assertThat(p.playerName, is("Florian"));
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        assertThat(p.PlayerName, is("Florian"));
     }
 
     @Test
     @DisplayName("Impossible to have negative money")
     void testNegativeMoney() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
         assertThrows(IllegalArgumentException.class, () -> p.removeMoney(200));
     }
 
     @Test
-    @DisplayName("The player can add money")
+    @DisplayName("The Player can add money")
     void testAddMoney() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         p.addMoney(50);
         assertEquals(250, p.money);
     }
 
     @Test
-    @DisplayName("The player can remove money")
+    @DisplayName("The Player can remove money")
     void testRemoveMoneySuccessfully() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         p.removeMoney(50);
         assertEquals(150, p.money);
     }
@@ -71,9 +71,9 @@ public class UnitTests {
     @Test
     @DisplayName("An unknown class is rejected")
     void testWrongClass() {
-        player p = nouveau("KNIGHT");
+        Player p = nouveau("KNIGHT");
         assertNull(p.getAvatarClass());
-        assertNull(p.playerName);
+        assertNull(p.PlayerName);
         assertNull(p.money);
         assertNull(p.abilities);
     }
@@ -81,7 +81,7 @@ public class UnitTests {
     @Test
     @DisplayName("The level changes with XP")
     void testLevelThresholds() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         assertEquals(1, p.retrieveLevel());
 
         UpdatePlayer.addXp(p, 9);
@@ -103,7 +103,7 @@ public class UnitTests {
     @Test
     @DisplayName("addXp returns true only when the level changes")
     void testAddXpReturnValue() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         assertFalse(UpdatePlayer.addXp(p, 9));
         assertTrue(UpdatePlayer.addXp(p, 1));
         assertFalse(UpdatePlayer.addXp(p, 5));
@@ -112,7 +112,7 @@ public class UnitTests {
     @Test
     @DisplayName("A level up gives one object")
     void testLevelUpGivesObject() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
 
         UpdatePlayer.addXp(p, 9);
         assertTrue(p.getInventory().isEmpty());
@@ -130,7 +130,7 @@ public class UnitTests {
     @Test
     @DisplayName("Dwarf abilities change at each level")
     void testDwarfAbilitiesPerLevel() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         assertEquals(4, p.abilities.get("ALC"));
         assertEquals(1, p.abilities.get("INT"));
         assertEquals(3, p.abilities.get("ATK"));
@@ -152,7 +152,7 @@ public class UnitTests {
     @Test
     @DisplayName("Archer abilities change at each level")
     void testArcherAbilitiesPerLevel() {
-        player p = nouveau("ARCHER");
+        Player p = nouveau("ARCHER");
 
         UpdatePlayer.addXp(p, 10);
         assertEquals(1, p.abilities.get("DEF"));
@@ -171,7 +171,7 @@ public class UnitTests {
     @Test
     @DisplayName("Adventurer abilities")
     void testAdventurerAbilitiesPerLevel() {
-        player p = nouveau("ADVENTURER");
+        Player p = nouveau("ADVENTURER");
         assertEquals(1, p.abilities.get("INT"));
         assertEquals(2, p.abilities.get("CHA"));
 
@@ -194,7 +194,7 @@ public class UnitTests {
 
     @Test
     void testGoblinAbilitiesPerLevel() {
-        player p = nouveau("GOBLIN");
+        Player p = nouveau("GOBLIN");
         assertEquals("GOBLIN", p.getAvatarClass());
         assertEquals(2, p.abilities.get("INT"));
         assertEquals(2, p.abilities.get("ATK"));
@@ -217,9 +217,9 @@ public class UnitTests {
     }
 
     @Test
-    @DisplayName("KO player test")
+    @DisplayName("KO Player test")
     void testMajFinDeTourKo() {
-        player p = avecVie(nouveau("DWARF"), 0);
+        Player p = avecVie(nouveau("DWARF"), 0);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(0, p.currenthealthpoints);
     }
@@ -227,7 +227,7 @@ public class UnitTests {
     @Test
     @DisplayName("Low health dwarf regenerates 1 HP")
     void testMajFinDeTourDwarf() {
-        player p = avecVie(nouveau("DWARF"), 5);
+        Player p = avecVie(nouveau("DWARF"), 5);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(6, p.currenthealthpoints);
     }
@@ -235,7 +235,7 @@ public class UnitTests {
     @Test
     @DisplayName("Low health dwarf with Holy Elixir regenerates 2 HP")
     void testMajFinDeTourDwarfElixir() {
-        player p = avecVie(nouveau("DWARF"), 5);
+        Player p = avecVie(nouveau("DWARF"), 5);
         assertTrue(p.addItem(new Item("Holy Elixir", "", 1, 0)));
         UpdatePlayer.majFinDeTour(p);
         assertEquals(7, p.currenthealthpoints);
@@ -244,7 +244,7 @@ public class UnitTests {
     @Test
     @DisplayName("Low health archer regenerates 1 HP")
     void testMajFinDeTourArcher() {
-        player p = avecVie(nouveau("ARCHER"), 5);
+        Player p = avecVie(nouveau("ARCHER"), 5);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(6, p.currenthealthpoints);
     }
@@ -252,7 +252,7 @@ public class UnitTests {
     @Test
     @DisplayName("Archer with Magic Bow does not regenerate at 5 HP")
     void testMajFinDeTourArcherBowSmall() {
-        player p = avecVie(nouveau("ARCHER"), 5);
+        Player p = avecVie(nouveau("ARCHER"), 5);
         assertTrue(p.addItem(new Item("Magic Bow", "", 1, 0)));
         UpdatePlayer.majFinDeTour(p);
         assertEquals(5, p.currenthealthpoints);
@@ -261,7 +261,7 @@ public class UnitTests {
     @Test
     @DisplayName("Adventurer below level 3")
     void testMajFinDeTourAdventurerLowLevel() {
-        player p = avecVie(nouveau("ADVENTURER"), 5);
+        Player p = avecVie(nouveau("ADVENTURER"), 5);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(6, p.currenthealthpoints);
     }
@@ -269,7 +269,7 @@ public class UnitTests {
     @Test
     @DisplayName("Adventurer at level 3 regenerates 2 HP")
     void testMajFinDeTourAdventurerLevel3() {
-        player p = avecVie(nouveau("ADVENTURER"), 5);
+        Player p = avecVie(nouveau("ADVENTURER"), 5);
         UpdatePlayer.addXp(p, 27);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(7, p.currenthealthpoints);
@@ -278,7 +278,7 @@ public class UnitTests {
     @Test
     @DisplayName("Above half health does not regenerate")
     void testMajFinDeTourAboveHalf() {
-        player p = avecVie(nouveau("DWARF"), 75);
+        Player p = avecVie(nouveau("DWARF"), 75);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(75, p.currenthealthpoints);
     }
@@ -286,7 +286,7 @@ public class UnitTests {
     @Test
     @DisplayName("Health above max is restored to 100")
     void testMajFinDeTourOverMax() {
-        player p = avecVie(nouveau("DWARF"), 105);
+        Player p = avecVie(nouveau("DWARF"), 105);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(100, p.currenthealthpoints);
     }
@@ -294,7 +294,7 @@ public class UnitTests {
     @Test
     @DisplayName("Exact text format with no abilities and two items")
     void testAfficherJoueurFormatExact() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         p.abilities.clear();
         assertTrue(p.addItem(new Item("Sword", "", 1, 0)));
         assertTrue(p.addItem(new Item("Shield", "", 1, 0)));
@@ -312,7 +312,7 @@ public class UnitTests {
     @Test
     @DisplayName("Spending all the money leaves 0")
     void testRemoveAllMoney() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         p.removeMoney(200);
         assertEquals(0, p.money);
     }
@@ -320,7 +320,7 @@ public class UnitTests {
     @Test
     @DisplayName("getXp returns the accumulated XP")
     void testGetXp() {
-        player p = nouveau("DWARF");
+        Player p = nouveau("DWARF");
         UpdatePlayer.addXp(p, 12);
         assertEquals(12, p.getXp());
     }
@@ -328,14 +328,14 @@ public class UnitTests {
     @Test
     @DisplayName("Exactly half health does not regenerate")
     void testMajFinDeTourExactlyHalf() {
-        player p = avecVie(nouveau("DWARF"), 50);
+        Player p = avecVie(nouveau("DWARF"), 50);
         UpdatePlayer.majFinDeTour(p);
         assertEquals(50, p.currenthealthpoints);
     }
 
     @Test
     void testAjoutRespecteLePoidsMaximal() {
-        player p = new player("Florian", "Ruzberg", "DWARF", 200, List.of(), 3);
+        Player p = new Player("Florian", "Ruzberg", "DWARF", 200, List.of(), 3);
         Item sword = new Item("Sword", "", 3, 20);
         Item ring = new Item("Ring", "", 1, 10);
 
@@ -346,7 +346,7 @@ public class UnitTests {
 
     @Test
     void testVendreLibereLePoidsEtCrediteLaValeurUneSeuleFois() {
-        player p = new player("Florian", "Ruzberg", "DWARF", 200, List.of(), 3);
+        Player p = new Player("Florian", "Ruzberg", "DWARF", 200, List.of(), 3);
         Item sword = new Item("Sword", "", 3, 20);
         assertTrue(p.addItem(sword));
 
@@ -359,7 +359,7 @@ public class UnitTests {
 
     @Test
     void testUneRecompenseTropLourdeNeBloquePasLeNiveau() {
-        player p = new player("Florian", "Ruzberg", "DWARF", 200, List.of(), 0);
+        Player p = new Player("Florian", "Ruzberg", "DWARF", 200, List.of(), 0);
 
         assertTrue(UpdatePlayer.addXp(p, 10));
         assertEquals(2, p.retrieveLevel());
@@ -371,6 +371,6 @@ public class UnitTests {
     void testInventaireInitialTropLourd() {
         Item sword = new Item("Sword", "", 3, 20);
         assertThrows(IllegalArgumentException.class,
-                () -> new player("Florian", "Ruzberg", "DWARF", 200, List.of(sword), 2));
+                () -> new Player("Florian", "Ruzberg", "DWARF", 200, List.of(sword), 2));
     }
 }

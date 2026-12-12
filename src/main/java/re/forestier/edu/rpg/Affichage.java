@@ -1,10 +1,10 @@
 package re.forestier.edu.rpg;
 
 public class Affichage {
-    public static String afficherJoueur(player joueur) {
+    public static String afficherJoueur(Player joueur) {
         StringBuilder texte = new StringBuilder();
-        texte.append("Joueur ").append(joueur.Avatar_name)
-                .append(" joué par ").append(joueur.playerName)
+        texte.append("Joueur ").append(joueur.avatarName)
+                .append(" joué par ").append(joueur.PlayerName)
                 .append("\nNiveau : ").append(joueur.retrieveLevel())
                 .append(" (XP totale : ").append(joueur.getXp()).append(')');
 
@@ -18,10 +18,10 @@ public class Affichage {
         return texte.toString();
     }
 
-    public static String afficherJoueurMarkdown(player joueur) {
+    public static String afficherJoueurMarkdown(Player joueur) {
         StringBuilder markdown = new StringBuilder();
-        markdown.append("# ").append(joueur.Avatar_name)
-                .append("\n\nJoué par *").append(joueur.playerName).append('*')
+        markdown.append("# ").append(joueur.avatarName)
+                .append("\n\nJoué par *").append(joueur.PlayerName).append('*')
                 .append("\n\n**Niveau :** ").append(joueur.retrieveLevel())
                 .append(" (XP totale : ").append(joueur.getXp()).append(')');
 
